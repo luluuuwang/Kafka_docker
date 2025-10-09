@@ -15,7 +15,7 @@ func main() {
 	broker := "localhost:9092"
 	topic := "chat"  
 	partitions := 3  // topic被分成3个格子，可以让3个消费者并行读取
-	replication := 1 // 单机开发环境只能是 1
+	replication := 1 // 单机开发环境只能是 1， 代表每个分区只有1个leader，没有follower
 
 	// 1.连接kafka的broker
 	conn, err := kafka.Dial("tcp", broker)

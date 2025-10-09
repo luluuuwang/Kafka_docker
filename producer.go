@@ -26,7 +26,7 @@ func main() {
 
 	// 发送消息，循环十条
 	for i := 0; i < 10; i++ {
-		key := []byte(fmt.Sprintf("room-1"))       // 相同 key → 分区内有序
+		key := []byte(fmt.Sprintf("room-%d", i))       // 相同 key → 分区内有序
 		val := []byte(fmt.Sprintf("msg-%d", i))    // 消息体
 		err := w.WriteMessages(ctx, kafka.Message{
 			Key:   key,
